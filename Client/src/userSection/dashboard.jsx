@@ -76,6 +76,10 @@ export default function Dashboard() {
   }, [])
 
 const handleSubmit = async () => {
+
+  const dateTime = new Date(`${selectedDate}T${selectedTime}:00`);
+
+
   try {
     const res = await fetch("http://localhost:3000/api/users/appointments", {
       method: "POST",
@@ -85,6 +89,7 @@ const handleSubmit = async () => {
         hospitalId: selectedDoctor,
         day: selectedDay,
         time: selectedTime,
+        dateTime
       }),
     });
 
