@@ -5,16 +5,16 @@ import './index.css'
 import App from './App.jsx'
 import About from './pages/about.jsx' 
 import Contact from './pages/contact.jsx'
-import DoctorsDashboard from './pages/doctorsDashboard.jsx'
 import Services from './pages/services.jsx'
 import Navbar from './components/Navbar.jsx'
 import SignupForm  from './components/auth/signupForm.jsx'
 import SignupFormDoctor from './components/auth/signupFormDotor.jsx'
-import DoctorDashboard from './pages/doctorsDashboard.jsx'
+import DoctorDashboard from './doctorSection/doctorsDashboard.jsx'
 import GeneralLogin from './components/auth/login.jsx'
 import {GoogleOAuthProvider} from "@react-oauth/google"
 import Dashboard from './userSection/dashboard.jsx'
 import DoctorAvailability from './doctorSection/doctorAvailability.jsx'
+import { Toaster } from "@/components/ui/sonner"
 
 
 const CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID;
@@ -40,5 +40,6 @@ createRoot(document.getElementById('root')).render(
       </Routes>
     </BrowserRouter>
     </GoogleOAuthProvider>
+    <Toaster/>
   </StrictMode>,
 )
